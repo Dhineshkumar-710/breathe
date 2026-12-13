@@ -86,6 +86,10 @@ Invalid input is always a typed error. Fetchers are injected at `src/data/` so t
 
 Every feature lands with normal, boundary, and failure tests. The required checks are `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
 
+## Session logging decision
+
+Logged sessions persist their date, type, duration, pace, RPE, and computed inhaled dose. For today, the selected cached hourly series is used; for a past date, the same injected Open-Meteo client requests that date’s historical hourly series. Dose is the sum of each covered hour’s concentration multiplied by the session ventilation and minutes in that hour. A missing historical hour makes the session dose unavailable rather than inventing a safe value.
+
 ## Pace-based ventilation decision
 
 Running ventilation now derives from pace and body weight using the ACSM running equation: `VO2 = 0.2 × speed_m_per_min + 0.9 × speed_m_per_min × grade + 3.5` ml/kg/min. Convert to absolute L/min by multiplying by kg / 1000, then use `VE = VO2_L_per_min × 25`. Pace is constrained to 2–15 min/km, weight to 35–180 kg, and grade to 0–0.3; invalid values raise `InvalidInputError`. Walking and cycling retain transparent lookup values. The ventilatory equivalent of 25 is explicitly an approximation that varies between people.
