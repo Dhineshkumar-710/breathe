@@ -90,6 +90,10 @@ Every feature lands with normal, boundary, and failure tests. The required check
 
 Logged sessions persist their date, type, duration, pace, RPE, and computed inhaled dose. For today, the selected cached hourly series is used; for a past date, the same injected Open-Meteo client requests that date’s historical hourly series. Dose is the sum of each covered hour’s concentration multiplied by the session ventilation and minutes in that hour. A missing historical hour makes the session dose unavailable rather than inventing a safe value.
 
+## Week planner decision
+
+The week planner is deterministic greedy assignment: filter candidate days/hours by availability, hard-session adjacency, weekly-load cap, and dose threshold in that order, then choose the lowest-dose candidate with stable day/hour tie-breaking. Sessions that have no candidate are marked `move indoors` with a reason.
+
 ## Pace-based ventilation decision
 
 Running ventilation now derives from pace and body weight using the ACSM running equation: `VO2 = 0.2 × speed_m_per_min + 0.9 × speed_m_per_min × grade + 3.5` ml/kg/min. Convert to absolute L/min by multiplying by kg / 1000, then use `VE = VO2_L_per_min × 25`. Pace is constrained to 2–15 min/km, weight to 35–180 kg, and grade to 0–0.3; invalid values raise `InvalidInputError`. Walking and cycling retain transparent lookup values. The ventilatory equivalent of 25 is explicitly an approximation that varies between people.
