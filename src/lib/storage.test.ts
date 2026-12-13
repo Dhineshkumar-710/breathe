@@ -1,0 +1,1 @@
+import {expect,it} from 'vitest';import {loadState,saveState,importState} from './storage';const s={v:null as string|null,getItem(){return this.v},setItem(_:string,v:string){this.v=v}};it('defaults and round trips',()=>{const a=loadState(s);saveState(s,a);expect(loadState(s).version).toBe(1)});it('rejects corrupt import',()=>expect(()=>importState('{"version":2}')).toThrow())
