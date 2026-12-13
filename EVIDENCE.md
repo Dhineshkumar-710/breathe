@@ -41,3 +41,5 @@ All entries below name the working model as GPT-5.6-Luna. Links are to the actua
 ## Deployment correction
 
 - 2026-12-13 · GPT-5.6-Luna · The first Pages deployment rendered white because the built asset URLs were rooted at `/breathe/` while the deployed HTML was served under that subpath. This correction changes Vite to `base: './'`, rejects root-absolute asset paths in CI, adds `404.html`, and verifies the deployed HTML and an emitted asset return 200. Canonical live URL: https://dhineshkumar-710.github.io/breathe/. [deployment correction PR](https://github.com/Dhineshkumar-710/breathe/pull/5)
+
+- 2026-12-13 · GPT-5.6-Luna · Re-verified the canonical Pages deployment after the artifact-mode correction: deployed `index.html` returned 200 and its emitted JavaScript asset returned 200. No Vercel URL is used for submission. [verification branch commit](https://github.com/Dhineshkumar-710/breathe/commit/b3cc898)
