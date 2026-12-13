@@ -43,3 +43,13 @@ All entries below name the working model as GPT-5.6-Luna. Links are to the actua
 - 2026-12-13 · GPT-5.6-Luna · The first Pages deployment rendered white because the built asset URLs were rooted at `/breathe/` while the deployed HTML was served under that subpath. This correction changes Vite to `base: './'`, rejects root-absolute asset paths in CI, adds `404.html`, and verifies the deployed HTML and an emitted asset return 200. Canonical live URL: https://dhineshkumar-710.github.io/breathe/. [deployment correction PR](https://github.com/Dhineshkumar-710/breathe/pull/5)
 
 - 2026-12-13 · GPT-5.6-Luna · Re-verified the canonical Pages deployment after the artifact-mode correction: deployed `index.html` returned 200 and its emitted JavaScript asset returned 200. No Vercel URL is used for submission. [verification branch commit](https://github.com/Dhineshkumar-710/breathe/commit/b3cc898)
+
+## Feature follow-ups
+
+- 2026-12-13 · GPT-5.6-Luna · Styled controls and repaired the WebGL render loop; deployment checked 200/200 after merge. [PR #8](https://github.com/Dhineshkumar-710/breathe/pull/8)
+- 2026-12-13 · GPT-5.6-Luna · Added ACSM pace/weight ventilation with typed bounds and tests; deployment checked 200/200 after merge. [PR #9](https://github.com/Dhineshkumar-710/breathe/pull/9)
+- 2026-12-13 · GPT-5.6-Luna · Added persisted session logging and historical-date dose loading; deployment checked 200/200 after merge. [PR #10](https://github.com/Dhineshkumar-710/breathe/pull/10)
+- 2026-12-13 · GPT-5.6-Luna · Added the lowest-dose continuous-window bracket and gap-safe fallback; deployment checked 200/200 after merge. [PR #11](https://github.com/Dhineshkumar-710/breathe/pull/11)
+- 2026-12-13 · GPT-5.6-Luna · Added deterministic greedy week planning constraints and fixture tests; deployment checked 200/200 after merge. [PR #12](https://github.com/Dhineshkumar-710/breathe/pull/12)
+- 2026-12-13 · GPT-5.6-Luna · Added browser-local GPX parsing, edge-case tests, and local-processing UI; deployment checked 200/200 after merge. [PR #13](https://github.com/Dhineshkumar-710/breathe/pull/13)
+- 2026-12-13 · GPT-5.6-Luna · Added race-day target, taper, dose, and forecast/historical label logic; deployment checked 200/200 after merge. [PR #14](https://github.com/Dhineshkumar-710/breathe/pull/14)
