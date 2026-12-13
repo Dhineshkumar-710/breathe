@@ -1,0 +1,1 @@
+import {render,screen} from '@testing-library/react';import {describe,it,expect} from 'vitest';import {App} from './main';describe('rendering',()=>{it('shows verdict content',()=>{render(<App/>);expect(screen.getByText(/Good window/)).toBeTruthy()})});

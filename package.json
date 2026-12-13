@@ -1,0 +1,9 @@
+{
+  "name": "breathe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {"dev":"vite","build":"tsc -b && vite build","test":"vitest run","typecheck":"tsc --noEmit","lint":"eslint ."},
+  "dependencies": {"@vitejs/plugin-react":"latest","vite":"latest","typescript":"latest","react":"latest","react-dom":"latest"},
+  "devDependencies": {"vitest":"latest","@testing-library/react":"latest","@testing-library/jest-dom":"latest","jsdom":"latest","eslint":"latest","@eslint/js":"latest","typescript-eslint":"latest","@types/react":"latest","@types/react-dom":"latest"}
+}

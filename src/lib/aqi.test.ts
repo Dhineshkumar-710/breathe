@@ -1,0 +1,1 @@
+import {expect,it} from 'vitest';import {pm25Band} from './aqi';it('maps concentration bands',()=>{expect(pm25Band(12 as any)).toBe('good');expect(pm25Band(35.4 as any)).toBe('moderate');expect(pm25Band(35.5 as any)).toBe('unhealthy')});
