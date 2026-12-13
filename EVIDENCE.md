@@ -37,3 +37,7 @@ All entries below name the working model as GPT-5.6-Luna. Links are to the actua
 ## Automate
 
 - 2026-12-13 · GPT-5.6-Luna · Asked to automate checks and icon generation. CI now runs install, typecheck, lint, test, build, and the bundle assertion; the build generates the 180px PNG from the SVG mark. [CI workflow](https://github.com/Dhineshkumar-710/breathe/blob/main/.github/workflows/ci.yml), [icon commit](https://github.com/Dhineshkumar-710/breathe/commit/5cd521c)
+
+## Deployment correction
+
+- 2026-12-13 · GPT-5.6-Luna · The first Pages deployment rendered white because the built asset URLs were rooted at `/breathe/` while the deployed HTML was served under that subpath. This correction changes Vite to `base: './'`, rejects root-absolute asset paths in CI, adds `404.html`, and verifies the deployed HTML and an emitted asset return 200. Canonical live URL: https://dhineshkumar-710.github.io/breathe/. [deployment correction PR](https://github.com/Dhineshkumar-710/breathe/pull/5)

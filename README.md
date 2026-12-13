@@ -13,3 +13,7 @@ Training load = RPE × duration. ACWR = 7-day mean / 28-day mean, unavailable un
 ## Run locally
 
 Requires Node 24. Run `npm ci`, then `npm run dev`. Use `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` for verification.
+
+## Canonical live URL
+
+GitHub Pages: https://dhineshkumar-710.github.io/breathe/

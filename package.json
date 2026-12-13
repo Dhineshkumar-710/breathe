@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
-    "build": "tsc -b && node scripts/generate-icons.mjs && vite build",
+    "build": "tsc -b && node scripts/generate-icons.mjs && vite build && node scripts/copy-404.mjs",
     "assert-build": "node scripts/assert-build.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

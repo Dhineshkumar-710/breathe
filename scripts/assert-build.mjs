@@ -4,6 +4,8 @@ import {gzipSync} from 'node:zlib';
 
 const html=await readFile('dist/index.html','utf8');
 if(!html.includes('<div id="root"></div>')||!html.includes('type="module"')) throw new Error('dist/index.html is missing the app root or module script');
+const assetPaths=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(p=>p.includes('assets/'));
+if(assetPaths.length===0||assetPaths.some(p=>p.startsWith('/'))) throw new Error(`dist/index.html contains a root-absolute asset path: ${assetPaths.join(', ')}`);
 const files=await readdir('dist/assets'); const js=files.filter(f=>f.endsWith('.js'));
 const sizes=await Promise.all(js.map(async f=>({f,size:gzipSync(await readFile(`dist/assets/${f}`)).byteLength})));
 const main=sizes.filter(x=>!x.f.toLowerCase().includes('hero')).reduce((a,x)=>a+x.size,0);
